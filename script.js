@@ -75,6 +75,19 @@ function updateScoreboard(scores, previousScores = null) {
   }
 }
 
+function highlightWinners(winners = []) {
+  const winningSet = new Set(winners.map((w) => w.toLowerCase()));
+
+  for (const color of TEAMS) {
+    const isWinner = winningSet.has(color);
+    const cardEl = document.querySelector(`.team-card[data-team="${color}"]`);
+    const crownEl = document.getElementById(`crown-${color}`);
+
+    if (cardEl) cardEl.classList.toggle("winner", isWinner);
+    if (crownEl) crownEl.classList.toggle("hidden", !isWinner);
+  }
+}
+
 function showWinnerBanner(text) {
   const banner = document.getElementById("winnerBanner");
   if (!banner) return;
@@ -91,6 +104,7 @@ function hideWinnerBanner() {
 
 function OpeningCeremony(callback) {
   hideWinnerBanner();
+  highlightWinners([]);
   latestDeltas = { red: 0, blue: 0, green: 0, yellow: 0 };
 
   const scores = {
@@ -296,6 +310,8 @@ function AwardCeremony(scores) {
     .filter(([, score]) => score === topScore)
     .map(([color]) => color.toUpperCase());
 
+  highlightWinners(winners);
+
   const winnerMessage =
     winners.length > 1
       ? `Tie for 1st Place: ${winners.join(" & ")} with ${topScore} points!`
@@ -315,6 +331,7 @@ function resetUI() {
   latestScores = { red: 0, blue: 0, green: 0, yellow: 0 };
   latestDeltas = { red: 0, blue: 0, green: 0, yellow: 0 };
   updateScoreboard(latestScores);
+  highlightWinners([]);
   hideWinnerBanner();
 
   document.querySelectorAll(".step-pill").forEach((pill) => {
