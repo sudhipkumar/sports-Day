@@ -1,47 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sports Day - Asynchronous Callbacks</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sports Day — Callback Event Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
-  <main class="container">
-    <header>
-      <h1>Sports Day Event Simulator</h1>
-      <p>Sequential execution powered by JavaScript callback functions, timers, and user prompts.</p>
-      <button id="startBtn" type="button">Start Sports Day</button>
-    </header>
+    <main class="app">
+        <header class="top-bar">
+            <div>
+                <span class="eyebrow">Asynchronous JavaScript • Callbacks</span>
+                <h1>Sports Day Event Tracker</h1>
+                <p class="subtitle">
+                    Watch events run sequentially through callback functions, timed simulations, and live score updates.
+                </p>
+            </div>
+            <div class="actions">
+                <button id="startBtn" type="button" class="btn-primary">Start Sports Day</button>
+                <button id="resetBtn" type="button" class="btn-ghost">Reset</button>
+            </div>
+        </header>
 
-    <section class="scores-grid" aria-label="Team Scores">
-      <div class="score-card" data-team="red">
-        <h2>Red</h2>
-        <p class="score" id="score-red">0</p>
-      </div>
-      <div class="score-card" data-team="blue">
-        <h2>Blue</h2>
-        <p class="score" id="score-blue">0</p>
-      </div>
-      <div class="score-card" data-team="green">
-        <h2>Green</h2>
-        <p class="score" id="score-green">0</p>
-      </div>
-      <div class="score-card" data-team="yellow">
-        <h2>Yellow</h2>
-        <p class="score" id="score-yellow">0</p>
-      </div>
-    </section>
+        <section class="stage-banner" aria-live="polite">
+            <div class="stage-info">
+                <span class="stage-label">Current Stage</span>
+                <strong id="currentStageText">Ready to begin</strong>
+            </div>
+            <p id="stageHintText" class="stage-hint">
+                Click "Start Sports Day" to run Opening Ceremony, 100M Race, Long Jump, High Jump, and Award Ceremony.
+            </p>
+        </section>
 
-    <section class="log-panel" aria-label="Event Log">
-      <div class="log-header">
-        <h2>Live Event Log</h2>
-        <button id="clearBtn" type="button" class="secondary">Clear Log</button>
-      </div>
-      <pre id="eventLog" class="event-log">Click "Start Sports Day" to run the callback sequence...</pre>
-    </section>
-  </main>
+        <nav class="stepper" aria-label="Event Pipeline">
+            <div class="step-pill" data-stage="opening">1. Opening</div>
+            <div class="step-pill" data-stage="race">2. 100M Race (3s)</div>
+            <div class="step-pill" data-stage="longjump">3. Long Jump (2s)</div>
+            <div class="step-pill" data-stage="highjump">4. High Jump</div>
+            <div class="step-pill" data-stage="awards">5. Awards</div>
+        </nav>
 
-  <script src="script.js"></script>
+        <section id="winnerBanner" class="winner-banner hidden" aria-live="polite"></section>
+
+        <section class="scores-grid" aria-label="Team Standings">
+            <article class="team-card" data-team="red">
+                <div class="team-top">
+                    <span class="team-dot"></span>
+                    <h2>Red</h2>
+                    <span class="rank-badge" id="rank-red">#—</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-value" id="score-red">0</span>
+                    <span class="delta-badge" id="delta-red">+0</span>
+                </div>
+            </article>
+
+            <article class="team-card" data-team="blue">
+                <div class="team-top">
+                    <span class="team-dot"></span>
+                    <h2>Blue</h2>
+                    <span class="rank-badge" id="rank-blue">#—</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-value" id="score-blue">0</span>
+                    <span class="delta-badge" id="delta-blue">+0</span>
+                </div>
+            </article>
+
+            <article class="team-card" data-team="green">
+                <div class="team-top">
+                    <span class="team-dot"></span>
+                    <h2>Green</h2>
+                    <span class="rank-badge" id="rank-green">#—</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-value" id="score-green">0</span>
+                    <span class="delta-badge" id="delta-green">+0</span>
+                </div>
+            </article>
+
+            <article class="team-card" data-team="yellow">
+                <div class="team-top">
+                    <span class="team-dot"></span>
+                    <h2>Yellow</h2>
+                    <span class="rank-badge" id="rank-yellow">#—</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-value" id="score-yellow">0</span>
+                    <span class="delta-badge" id="delta-yellow">+0</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="log-card" aria-label="Event Timeline Log">
+            <div class="log-toolbar">
+                <h2>Activity &amp; Callback Log</h2>
+                <button id="clearLogBtn" type="button" class="btn-small">Clear Log</button>
+            </div>
+            <div id="eventLog" class="log-stream">
+                <p class="log-placeholder">No events run yet. Press "Start Sports Day" to begin.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Friendly High Jump Picker Modal -->
+    <div id="highJumpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hjTitle">
+        <div class="modal-card">
+            <h2 id="hjTitle">High Jump — Select Top Color</h2>
+            <p class="modal-desc">
+                Pick the team color with the highest jump (+100 pts), type a color below, or skip if nobody placed.
+            </p>
+
+            <div class="quick-picks">
+                <button type="button" class="pick-btn pick-red" data-pick="red">Red</button>
+                <button type="button" class="pick-btn pick-blue" data-pick="blue">Blue</button>
+                <button type="button" class="pick-btn pick-green" data-pick="green">Green</button>
+                <button type="button" class="pick-btn pick-yellow" data-pick="yellow">Yellow</button>
+            </div>
+
+            <label for="highJumpInput" class="input-label">Or type a color name</label>
+            <input id="highJumpInput" type="text" placeholder="e.g. Red, blue, GREEN..." autocomplete="off" />
+
+            <div class="modal-actions">
+                <button id="hjSkipBtn" type="button" class="btn-ghost">Skip / Cancel</button>
+                <button id="hjSubmitBtn" type="button" class="btn-primary">Award +100 Points</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
