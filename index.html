@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Day - Asynchronous Callbacks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Sports Day Event Simulator</h1>
+      <p>Sequential execution powered by JavaScript callback functions, timers, and user prompts.</p>
+      <button id="startBtn" type="button">Start Sports Day</button>
+    </header>
+
+    <section class="scores-grid" aria-label="Team Scores">
+      <div class="score-card" data-team="red">
+        <h2>Red</h2>
+        <p class="score" id="score-red">0</p>
+      </div>
+      <div class="score-card" data-team="blue">
+        <h2>Blue</h2>
+        <p class="score" id="score-blue">0</p>
+      </div>
+      <div class="score-card" data-team="green">
+        <h2>Green</h2>
+        <p class="score" id="score-green">0</p>
+      </div>
+      <div class="score-card" data-team="yellow">
+        <h2>Yellow</h2>
+        <p class="score" id="score-yellow">0</p>
+      </div>
+    </section>
+
+    <section class="log-panel" aria-label="Event Log">
+      <div class="log-header">
+        <h2>Live Event Log</h2>
+        <button id="clearBtn" type="button" class="secondary">Clear Log</button>
+      </div>
+      <pre id="eventLog" class="event-log">Click "Start Sports Day" to run the callback sequence...</pre>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
