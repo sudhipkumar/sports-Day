@@ -1,4 +1,4 @@
-# Sports Day — Asynchronous JavaScript Callback Simulator
+# Sports Day - Asynchronous JavaScript Callback Simulator
 
 An interactive Sports Day event simulator built with vanilla HTML, CSS, and JavaScript to demonstrate **asynchronous JavaScript using callback chains**, timers (`setInterval` / `setTimeout`), score state tracking, input validation, and live UI updates.
 
